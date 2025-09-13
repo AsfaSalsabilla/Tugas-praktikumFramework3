@@ -1,0 +1,26 @@
+@extends('app')
+ 
+@section('content')
+<div style="text-align: center; margin-bottom: 20px;">
+    <img src="{{ asset('images/foto3.jpg') }}" alt="User Icon" width="300">
+</div>
+<h1 style="text-align:center">Welcome to our Buku Page</h1>
+<form action="simpan_buku" method="post" style="text-align:center">
+    @csrf
+    <div>
+        <label for="">Judul</label>
+        <input type="text" name="judul"><br><br>
+    </div>
+    <div>
+        <label for="">Pengarang</label>
+        <input type="text" name="pengarang"><br><br>
+    </div>
+    <div>
+        <label for="">Penerbit</label>
+        <input type="text" name="penerbit"><br><br>
+    </div>
+    <div>
+        <button type="submit">simpan</button>
+    </div>
+</form>
+@endsection
