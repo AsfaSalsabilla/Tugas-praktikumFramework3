@@ -11,6 +11,7 @@
             <th>Judul</th>
             <th>Pengarang</th>
             <th>Penerbit</th>
+            <th>Aksi</th>
         </tr>
     </thead>
     <tbody>
@@ -19,7 +20,13 @@
             <td>{{$buku->judul}}</td>
             <td>{{$buku->pengarang}}</td>
             <td>{{$buku->penerbit}} </td>
-        </tr>
+            <td><a href="/buku/{{ $buku->id }}/edit">Edit</a> | 
+            <form action="/buku/{{ $buku->id }}" method="POST" style="display:inline;">
+                @csrf @method('DELETE')
+                <button type="submit">Hapus</button>
+            </form>
+        </td>
+    </tr>
         @endforeach
     </tbody>
 </table>
@@ -36,6 +43,7 @@
             <th>Nama</th>
             <th>Umur</th>
             <th>Email</th>
+            <th>Aksi</th>
         </tr>
     </thead>
     <tbody>
@@ -44,6 +52,12 @@
             <td>{{ $peminjam->nama }}</td>
             <td>{{ $peminjam->umur }}</td>
             <td>{{ $peminjam->email }}</td>
+            <td><a href="/peminjam/{{ $peminjam->id }}/edit">Edit</a> | 
+            <form action="/peminjam/{{ $peminjam->id }}" method="POST" style="display:inline;">
+                @csrf @method('DELETE')
+                <button type="submit">Hapus</button>
+            </form>
+            </td>
         </tr>
         @endforeach
     </tbody>

@@ -1,13 +1,16 @@
 <?php
 
-namespace App\Models;
+namespace App\Models;  
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Model;  
 
 class Peminjam extends Model
 {
-    use HasFactory;
 
-    protected $fillable = ['nama', 'umur', 'email'];
+    // Field yang boleh diisi secara mass-assignment (pakai create atau update)
+    protected $fillable = [
+        'nama',   // nama peminjam
+        'umur',   // umur peminjam
+        'email'   // email peminjam
+    ];
 }

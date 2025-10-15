@@ -2,25 +2,67 @@
 
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\PeminjamController;
+use App\Http\Controllers\auth\UserController;
+use App\Models\Peminjam;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/login', [UserController::class, 'showLogin'])->name('login');
+Route::post('/login', [UserController::class, 'login'])->name('login.post');
+Route::post('/logout', [UserController::class, 'logout'])->name('logout');
 
-Route::get('/', function () {
-    return view('app'); //buat agar langsung kebuka di halaman 'app'
-});
+Route::get('/register', [UserController::class, 'showRegister'])->name('register');
+Route::post('/register', [UserController::class, 'register'])->name('register.post');
+
+Route::post('/logout', [UserController::class, 'logout'])->name('logout');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/', function () {
+        return view('app');
+    });
+
 
 Route::get('/home', function () {
-    return view('home'); //buat agar langsung kebuka di halaman 'app'
+    return view('home'); 
 });
 
+
+// ================= ROUTE BUKU =================
+
+// Menampilkan daftar buku + peminjam (pakai method index di BukuController)
 Route::get('/buku', [BukuController::class, 'index']); 
+
+// Menampilkan form tambah buku (pakai method create di BukuController)
 Route::get('/tambah_buku', [BukuController::class, 'create']); 
+
+// Menyimpan data buku dari form ke database (pakai method store di BukuController)
 Route::post('/simpan_buku', [BukuController::class, 'store']);
 
-Route::get('/galeri', function () {
-    return view('galeri'); // akan memanggil file galeri.blade.php
-});
+// Edit buku
+Route::get('/buku/{id}/edit', [BukuController::class, 'edit']);
 
+// Update buku
+Route::put('/buku/{id}', [BukuController::class, 'update']);
+
+// Hapus buku
+Route::delete('/buku/{id}', [BukuController::class, 'destroy']);
+
+
+
+// ================= ROUTE PEMINJAM =================
+
+// Menampilkan form tambah peminjam (pakai method create di PeminjamController)
 Route::get('/peminjam', [PeminjamController::class, 'create']);
+
+// Menyimpan data peminjam dari form ke database (pakai method store di PeminjamController)
 Route::post('/simpan_peminjam', [PeminjamController::class, 'store']);
 
+// Edit peminjam
+Route::get('/peminjam/{id}/edit', [PeminjamController::class, 'edit']);
+
+// Update peminjam
+Route::put('/peminjam/{id}', [PeminjamController::class, 'update']);
+
+// Hapus peminjam
+Route::delete('/peminjam/{id}', [PeminjamController::class, 'destroy']);
+
+});

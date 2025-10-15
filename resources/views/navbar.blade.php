@@ -4,4 +4,10 @@
         <a href="/buku"><li>Buku</li></a>
         <a href="/peminjam"><li>Peminjaman</li></a>
     </ul>
+    <form action="{{ route('logout') }}" method="POST" style="margin:0;">
+        @csrf
+        <button type="submit" style="background:none; border:none; cursor:pointer; color:red;">
+            Logout
+        </button>
+    </form>
 </nav>

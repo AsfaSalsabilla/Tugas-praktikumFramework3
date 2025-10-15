@@ -11,12 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
+         // Membuat tabel 'buku'
          Schema::create('buku', function (Blueprint $table) {
-            $table->id();
-            $table->string('judul');
-            $table->string('pengarang');
-            $table->string('penerbit');
-            $table->timestamps();
+            $table->id();                    // Kolom id (primary key, auto increment)
+            $table->string('judul');         // Kolom judul (tipe string/varchar)
+            $table->string('pengarang');     // Kolom pengarang
+            $table->string('penerbit');      // Kolom penerbit
+            $table->timestamps();            // Kolom created_at & updated_at otomatis
         });
     }
 
@@ -25,6 +26,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        // Jika rollback, maka tabel 'buku' dihapus
         Schema::dropIfExists('buku');
     }
 };
