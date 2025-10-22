@@ -3,7 +3,6 @@
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\PeminjamController;
 use App\Http\Controllers\auth\UserController;
-use App\Models\Peminjam;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/login', [UserController::class, 'showLogin'])->name('login');

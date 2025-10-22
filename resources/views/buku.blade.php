@@ -11,7 +11,8 @@
             <th>Judul</th>
             <th>Pengarang</th>
             <th>Penerbit</th>
-            <th>Aksi</th>
+            <th>Kategori</th>
+            <th>Opsi</th>
         </tr>
     </thead>
     <tbody>
@@ -20,6 +21,7 @@
             <td>{{$buku->judul}}</td>
             <td>{{$buku->pengarang}}</td>
             <td>{{$buku->penerbit}} </td>
+            <td>{{ $buku->kategoriBuku ? $buku->kategoriBuku->nama_kategori : 'Tidak ada kategori' }}</td>
             <td><a href="/buku/{{ $buku->id }}/edit">Edit</a> | 
             <form action="/buku/{{ $buku->id }}" method="POST" style="display:inline;">
                 @csrf @method('DELETE')
